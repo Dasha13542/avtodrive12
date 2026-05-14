@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>АВТОДрайв · Лизинг, кредитование, риски, конкуренция</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#f0f4f9;color:#0f2b3d;line-height:1.5;scroll-behavior:smooth;padding:28px 20px}
+        .container{max-width:1400px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+        .page-card{background:#fff;border-radius:36px;box-shadow:0 12px 28px rgba(0,20,50,.06);padding:34px 40px;border:1px solid #e0edf5;transition:box-shadow .2s}
+        .page-card:hover{box-shadow:0 20px 35px rgba(0,30,60,.1)}
+        .nav-links{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:flex-start;border-bottom:2px solid #dce9f3;padding-bottom:20px;margin-bottom:24px}
+        .nav-links a{font-weight:600;color:#1f6392;text-decoration:none;font-size:.98rem;padding:6px 0;border-bottom:2px solid transparent;transition:.15s}
+        .nav-links a:hover{border-bottom-color:#1f6392;color:#0a415f}
+        .exit-link{margin-left:auto;background:#f0f4f9;padding:8px 20px;border-radius:60px;font-weight:600;color:#4a5b6e;text-decoration:none;border:1px solid #cfdfed}
+        .brand-header{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+        .logo-container{display:flex;flex-direction:column;align-items:center;gap:4px}
+        .logo-wrapper{width:110px;height:110px;background:linear-gradient(135deg,#1c6ea5,#0f5b85);clip-path:polygon(25% 0%,75% 0%,100% 25%,100% 75%,75% 100%,25% 100%,0% 75%,0% 25%);border-radius:20% 20% 20% 20%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 12px 20px rgba(0,70,110,.3),inset 0 0 0 2px rgba(255,220,100,.4),inset 0 0 0 5px rgba(255,200,80,.2);transition:transform .2s ease,box-shadow .2s ease;position:relative}
+        .logo-wrapper:hover{transform:scale(1.02) rotate(5deg)}
+        .logo-wrapper::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:18px;height:8px;background:#ffc857;border-radius:4px;box-shadow:0 0 0 2px #1c6ea5}
+        .logo-wrapper::after{content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);width:18px;height:8px;background:#ffc857;border-radius:4px;box-shadow:0 0 0 2px #1c6ea5}
+        .logo-grip-left{position:absolute;left:-6px;top:50%;transform:translateY(-50%);width:8px;height:18px;background:#ffc857;border-radius:4px;box-shadow:0 0 0 2px #1c6ea5}
+        .logo-grip-right{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:8px;height:18px;background:#ffc857;border-radius:4px;box-shadow:0 0 0 2px #1c6ea5}
+        .logo-avto{font-size:1.5rem;font-weight:800;color:#FFE484;letter-spacing:2px;margin-top:8px;text-shadow:0 1px 2px rgba(0,0,0,.2)}
+        .logo-drive{font-size:.85rem;font-weight:700;color:#fff;letter-spacing:1.5px;background:rgba(0,0,0,.25);padding:3px 12px;border-radius:30px;margin-bottom:8px}
+        .company-title h1{font-size:2.5rem;font-weight:800;color:#0b3550}
+        .slogan{font-size:1.2rem;color:#2c6283;font-style:italic;border-left:5px solid #1f6ea5;padding-left:18px;margin-top:6px}
+        .hero-text{font-size:1.3rem;font-weight:700;color:#1c6ea5;background:linear-gradient(135deg,#eef4fc,#e0ecf5);padding:12px 24px;border-radius:60px;display:inline-block;margin:12px 0 8px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+        .hero-text span{color:#e6b12e;font-weight:800}
+        .sub-hero{color:#4a6a80;font-size:1rem;margin-bottom:12px}
+        .btn{display:inline-block;background:#1c6ea5;color:#fff;padding:12px 32px;border-radius:50px;font-weight:600;text-decoration:none;margin:12px 0;transition:.15s;box-shadow:0 4px 10px rgba(28,110,165,.3)}
+        .btn:hover{background:#0f5888;transform:translateY(-2px)}
+        .btn-small{background:#eef4fc;color:#1c6ea5;padding:8px 22px;border-radius:40px;font-weight:600;text-decoration:none;display:inline-block}
+        .info-block{background:#f8fcff;border-radius:24px;padding:20px;border:1px solid #deecf5;margin:20px 0}
+        .calc-card{background:#fefaf0;border-left:6px solid #e6b12e;border-radius:24px;padding:24px;margin:24px 0}
+        .calc-title{font-size:1.2rem;font-weight:700;color:#1f6392;margin-bottom:16px;border-bottom:1px solid #ffe0a0;padding-bottom:6px}
+        .result-number{font-weight:800;font-size:1.1rem;color:#0b5e7c}
+        .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:20px 0}
+        .footer-dev,.footer-links{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:24px;padding-top:20px;border-top:2px solid #d4e3ef;gap:16px}
+        .footer-links{background:#eaf1f9;padding:18px 28px;border-radius:28px}
+        .discussion-item{margin-bottom:28px;border-bottom:1px solid #e2edf7;padding-bottom:20px}
+        .discussion-question{font-weight:700;font-size:1.05rem;color:#1f4868;margin-bottom:10px}
+        .discussion-answer{color:#2c5a6e;padding-left:16px;border-left:3px solid #ffc857}
+        .charter-card{background:#f4f9fe;border-radius:28px;padding:20px;margin:20px 0;border-left:8px solid #1c6ea5}
+        .charter-title{font-size:1.2rem;font-weight:700;color:#0f4a6e;margin-bottom:12px}
+        .glossary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:16px}
+        .glossary-item{background:#fefef7;border-radius:20px;padding:14px 18px;border:1px solid #e0ecf5}
+        .glossary-term{font-weight:800;color:#1c6ea5;font-size:1rem}
+        .risk-zone{display:flex;gap:18px;flex-wrap:wrap;margin:25px 0}
+        .risk-item{flex:1 1 170px;background:#fff;padding:18px;border-radius:28px;border:1px solid #e0edf5}
+        .risk-green{border-top:7px solid #2b8c5e}
+        .risk-yellow{border-top:7px solid #e6b12e}
+        .risk-red{border-top:7px solid #cc5a5a}
+        @media (max-width:750px){.page-card{padding:24px 20px}.grid-2{grid-template-columns:1fr}.logo-wrapper{width:85px;height:85px}.logo-avto{font-size:1.1rem}.logo-drive{font-size:.65rem}.hero-text{font-size:1rem;padding:8px 16px}}
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ГЛАВНАЯ -->
+    <div class="page-card" id="home">
+        <div class="nav-links">
+            <span style="font-weight:700;">🗺️ навигация:</span>
+            <a href="#home">Главная</a>
+            <a href="#about">Услуги</a>
+            <a href="#opf-table">ОПФ + таблица</a>
+            <a href="#docs-full">Документы</a>
+            <a href="#finance">Финансы</a>
+            <a href="#business-dev">Развитие дела</a>
+            <a href="#leasing-theme">Лизинг и аренда</a>
+            <a href="#crediting">Кредитование</a>
+            <a href="#risk-theme">Риски</a>
+            <a href="#competition-theme">Конкуренция</a>
+            <a href="#glossary">Словарь</a>
+            <a href="#" class="exit-link">✕ выход</a>
+        </div>
+        <div class="brand-header">
+            <div class="logo-container">
+                <div class="logo-wrapper">
+                    <div class="logo-grip-left"></div>
+                    <div class="logo-grip-right"></div>
+                    <div class="logo-avto">Avto</div>
+                    <div class="logo-drive">DRIVE</div>
+                </div>
+            </div>
+            <div class="company-title">
+                <h1>АВТОДрайв</h1>
+                <div class="slogan">ваш путь — наша забота</div>
+            </div>
+        </div>
+        <div class="hero-text">🚛 <span>ГРУЗОПЕРЕВОЗКИ</span> + 🔧 <span>РЕМОНТ</span> — НАДЁЖНО, БЫСТРО, ВЫГОДНО!</div>
+        <div class="sub-hero">✨ Доставим груз вовремя • Отремонтируем любой автомобиль • Индивидуальные условия</div>
+        <p style="font-size:1rem;margin:8px 0 0;color:#4a6a80;">Полный пакет учредительных документов, расчёты лизинга, кредитования и управление рисками.</p>
+        <div class="footer-dev">
+            <div><strong>Афанасьева Дарья Дмитриевна</strong> — ген. директор<br><strong>Живова Ирина Владимировна</strong> — гл. инженер БДД<br><strong>Тиванова Анастасия Евгеньевна</strong> — рук. маркетинга</div>
+            <div>📞 +7 (3812) 123-456<br>✉️ info@avtodrive.omsk.ru<br>🏢 Омск, ул. П. Некрасова, 10</div>
+        </div>
+    </div>
+
+    <!-- О КОМПАНИИ -->
+    <div class="page-card" id="about">
+        <div class="nav-links"><a href="#home">← главная</a></div>
+        <h2>О компании и услугах</h2>
+        <div class="grid-2"><div class="info-block"><h3>🔧 Ремонт и обслуживание</h3><p>Диагностика, ТО, ремонт ходовой, двигателей.</p></div><div class="info-block"><h3>🚛 Грузоперевозки</h3><p>Городские и междугородние перевозки, тендеры для бизнеса.</p></div></div>
+        <div style="background:#e9f2fa;border-radius:32px;padding:20px" id="sections-list">
+            <p style="font-weight:700;">📁 Разделы для ознакомления:</p>
+            <ul style="columns:2"><li><a href="#docs-full">Пакет документов (уставы)</a></li><li><a href="#opf-table">ОПФ + таблица</a></li><li><a href="#business-dev">Развитие дела</a></li><li><a href="#leasing-theme">Лизинг (методика)</a></li><li><a href="#crediting">Кредитование</a></li><li><a href="#risk-theme">Риски</a></li><li><a href="#competition-theme">Конкуренция и тайна</a></li><li><a href="#glossary">Словарь</a></li></ul>
+        </div>
+    </div>
+
+    <!-- ОПФ -->
+    <div class="page-card" id="opf-table">
+        <h2>Сравнительная таблица ОПФ</h2>
+        <table style="width:100%;border-collapse:collapse">
+            <thead><tr style="background:#1f4868;color:#fff"><th>ОПФ</th><th>Ответственность</th><th>Привлекательные стороны</th></tr></thead>
+            <tbody>
+                <tr><td>ИП</td><td>Полная, личным имуществом</td><td>Простая регистрация</td></tr>
+                <tr style="background:#f4fbf4"><td><strong>ООО</strong> ✓</td><td>Участники не отвечают личным имуществом</td><td>Ограниченная ответственность, масштабирование</td></tr>
+                <tr><td>АО</td><td>Риск в пределах стоимости акций</td><td>Привлечение капитала</td></tr>
+            </tbody>
+        </table>
+        <div class="info-block"><strong>✅ Выбрано ООО:</strong> защита активов, лизинг, тендеры.</div>
+    </div>
+
+    <!-- ДОКУМЕНТЫ -->
+    <div class="page-card" id="docs-full">
+        <div class="nav-links"><a href="#opf-table">← ОПФ</a><a href="#finance">финансы →</a></div>
+        <h2>📁 Пакет учредительных документов</h2>
+        <p>Три варианта устава для ООО «АВТОДрайв».</p>
+        <div class="charter-card"><div class="charter-title">📜 Устав (Стандартный) — единственный учредитель</div><p>Юрадрес: г. Омск, ул. П. Некрасова, 10. Уставный капитал 10 000 руб. Единственный участник — Афанасьева Д.Д.</p></div>
+        <div class="charter-card"><div class="charter-title">📜 Устав (Расширенный) — право выкупа, ускоренная амортизация</div><p>Общество вправе применять ускоренную амортизацию (коэф. 2), участник имеет преимущественное право выкупа доли.</p></div>
+        <div class="charter-card"><div class="charter-title">📜 Устав (Коллегиальный) — три учредителя</div><p>Афанасьева Д.Д. (40%), Живова И.В. (30%), Тиванова А.Е. (30%). Уставный капитал 50 000 руб.</p></div>
+        <div class="info-block"><strong>📄 Решение учредителя</strong> — Афанасьева Д.Д. создаёт ООО.<br><strong>📑 Заявление Р11001</strong> — ОКВЭД 49.41, 45.20.</div>
+    </div>
+
+    <!-- ФИНАНСЫ -->
+    <div class="page-card" id="finance">
+        <h2>Финансирование: кредит vs лизинг</h2>
+        <div class="grid-2"><div class="info-block"><strong>💰 Кредит 20%</strong><br>5 млн руб., 3 года, платёж ~2,374 млн руб./год</div><div class="info-block"><strong>🚛 Лизинг (выбран)</strong><br>Аванс 20%, платежи ~1,85 млн руб./год, выгоднее на 8%</div></div>
+    </div>
+
+    <!-- РАЗВИТИЕ ДЕЛА -->
+    <div class="page-card" id="business-dev">
+        <h2>Развитие собственного дела</h2>
+        <div class="info-block"><strong>📋 План мероприятий (MS Project):</strong> анализ рынка → выбор ОПФ → регистрация → аренда → лизинг авто → найм → запуск.</div>
+        <div class="info-block"><strong>📊 Бизнес-план (Project Expert):</strong> NPV = 2,8 млн руб., IRR = 28%, срок окупаемости 3,2 года.</div>
+    </div>
+
+    <!-- ЛИЗИНГ -->
+    <div class="page-card" id="leasing-theme">
+        <div class="nav-links"><a href="#business-dev">← развитие</a><a href="#crediting">кредитование →</a></div>
+        <h2>Лизинг и аренда — методика расчёта</h2>
+        <div class="calc-card"><div class="calc-title">1. Общая сумма ЛП</div><div>ЛП = АО + ПК + КВ + ДУ + НДС = <strong>683,52 млн руб.</strong></div></div>
+        <div class="calc-card"><div class="calc-title">2. Ежегодный взнос</div><div>ЛВг = <strong>68,352 млн руб./год</strong></div></div>
+        <div class="calc-card"><div class="calc-title">3. Ежеквартальный взнос</div><div>ЛВк = <strong>17,088 млн руб./квартал</strong></div></div>
+        <div class="calc-card"><div class="calc-title">4. Ежемесячный взнос</div><div>ЛВм = <strong>5,696 млн руб./мес.</strong></div></div>
+        <div class="info-block"><strong>📌 Ускоренная амортизация (задача 3):</strong> аванс 80 млн руб., ежемесячный взнос = 9,092 млн руб.</div>
+    </div>
+
+    <!-- КРЕДИТОВАНИЕ -->
+    <div class="page-card" id="crediting">
+        <div class="nav-links"><a href="#leasing-theme">← лизинг</a><a href="#risk-theme">риски →</a></div>
+        <h2>Кредитование малого бизнеса</h2>
+        <div class="calc-card"><div class="calc-title">5. Расчёт выплат по кредиту</div><div>Общая сумма выплат = <strong>3 200 000 руб.</strong></div></div>
+        <div class="calc-card"><div class="calc-title">6. Сравнительная оценка лизинга и кредита</div><div><strong>NPV:</strong> лизинг выгоднее с учётом налоговой экономии.<br><strong>PI:</strong> лизинг = 0,844, кредит = 1,084.<br><strong>Срок окупаемости:</strong> лизинг ~2,7 года, кредит ~2,1 года.</div></div>
+        <div class="info-block"><h3>📋 Вопросы для обсуждения</h3>
+            <div class="discussion-item"><div class="discussion-question">1. Форма обеспечения кредита?</div><div class="discussion-answer">Залог автомобилей.</div></div>
+            <div class="discussion-item"><div class="discussion-question">2. Привлекательные сферы для банков?</div><div class="discussion-answer">Логистика, торговля, IT.</div></div>
+            <div class="discussion-item"><div class="discussion-question">3. Привлекательность автоуслуг для банков?</div><div class="discussion-answer">Да, при стабильных контрактах и залоге.</div></div>
+            <div class="discussion-item"><div class="discussion-question">4. Интересы предпринимателя?</div><div class="discussion-answer">Право досрочного погашения, выбор схемы.</div></div>
+            <div class="discussion-item"><div class="discussion-question">5. Достаточность документов?</div><div class="discussion-answer">Да, но банки проверяют кредитную историю.</div></div>
+            <div class="discussion-item"><div class="discussion-question">6. Части кредитного договора?</div><div class="discussion-answer">Сумма, срок, ставка, график, обеспечение.</div></div>
+            <div class="discussion-item"><div class="discussion-question">7. Этапы кредитования?</div><div class="discussion-answer">Заявка → анализ → оценка → решение → договор → выдача → мониторинг.</div></div>
+            <div class="discussion-item"><div class="discussion-question">8. Трудности для АТП?</div><div class="discussion-answer">Отсутствие залога, низкая кредитная история.</div></div>
+        </div>
+    </div>
+
+    <!-- РИСКИ -->
+    <div class="page-card" id="risk-theme">
+        <div class="nav-links"><a href="#crediting">← кредитование</a><a href="#competition-theme">конкуренция →</a></div>
+        <h2>Риск в деятельности предпринимателя</h2>
+        <div class="calc-card"><div class="calc-title">📉 Задача 1. Потери при снижении объёма перевозок</div><div><strong>Условия:</strong> объём перевозок уменьшился на 3000 т при цене 10 руб./т.<br><strong>Расчёт:</strong> 3000 × 10 = <strong>30 000 руб.</strong></div></div>
+        <div class="calc-card"><div class="calc-title">📉 Задача 2. Потери при снижении цены</div><div><strong>Условия:</strong> цена снизилась с 50 до 30 руб. при выпуске 1000 ед.<br><strong>Расчёт:</strong> (50-30) × 1000 = <strong>20 000 руб.</strong></div></div>
+        <div class="calc-card"><div class="calc-title">📉 Задача 3. Потери при перерасходе материалов</div><div><strong>Условия:</strong> перерасход материалов 100 кг × 15 руб/кг = 1500 руб; сырья 200 т × 120 руб/т = 24 000 руб.<br><strong>Расчёт:</strong> <strong>25 500 руб.</strong></div></div>
+        <div class="calc-card"><div class="calc-title">📉 Задача 4. Потери при повышении цены топлива</div><div><strong>Условия:</strong> повышение цены на 5 руб/кг при закупке 600 т (600 000 кг).<br><strong>Расчёт:</strong> 5 × 600 000 = <strong>3 000 000 руб.</strong></div></div>
+        <div class="calc-card"><div class="calc-title">📉 Задача 5. Потери при снижении цены реализации</div><div><strong>Условия:</strong> снижение цены на 15 руб. при объёме 800 ед.<br><strong>Расчёт:</strong> 15 × 800 = <strong>12 000 руб.</strong></div></div>
+        <div class="info-block"><h3>📊 Зоны риска</h3><div class="risk-zone"><div class="risk-item risk-green"><strong>🟢 Допустимый</strong><br>Потери прибыли, предприятие рентабельно.</div><div class="risk-item risk-yellow"><strong>🟡 Критический</strong><br>Потери выручки, затраты не окупаются.</div><div class="risk-item risk-red"><strong>🔴 Катастрофический</strong><br>Потери имущества, банкротство.</div></div></div>
+    </div>
+
+    <!-- КОНКУРЕНЦИЯ -->
+    <div class="page-card" id="competition-theme">
+        <div class="nav-links"><a href="#risk-theme">← риски</a><a href="#glossary">словарь →</a></div>
+        <h2>Конкуренция и предпринимательская тайна</h2>
+        <div class="charter-card" style="border-left-color:#e6b12e"><div class="charter-title">🔒 Положение о конфиденциальной информации ООО "АВТОДрайв"</div>
+        <p><strong>1. Общие положения.</strong> Разработано в соответствии с ФЗ №98-ФЗ «О коммерческой тайне».</p>
+        <p><strong>2. Сведения, составляющие коммерческую тайну:</strong> финансовая отчётность, список клиентов и поставщиков, ценообразование, технологии ремонта, условия договоров, стратегия маркетинга.</p>
+        <p><strong>3. Ответственность за разглашение:</strong> дисциплинарная, материальная, административная и уголовная.</p></div>
+        <div class="info-block"><h3>📋 Вопросы для обсуждения</h3>
+            <div class="discussion-item"><div class="discussion-question">1. Вся ли информация подлежит защите?</div><div class="discussion-answer">Только коммерческая тайна. Реквизиты, виды деятельности — общедоступны.</div></div>
+            <div class="discussion-item"><div class="discussion-question">2. Критерии защиты информации в грузоперевозках?</div><div class="discussion-answer">Коммерческая ценность, ограниченный доступ, введение режима тайны (маршруты, тарифы, клиенты).</div></div>
+            <div class="discussion-item"><div class="discussion-question">3. Ценовая vs неценовая конкуренция на транспорте?</div><div class="discussion-answer">Ценовая — снижение тарифов; неценовая — качество, скорость, сохранность груза, репутация.</div></div>
+            <div class="discussion-item"><div class="discussion-question">4. Роль конкуренции в России?</div><div class="discussion-answer">Стимулирует снижение цен, улучшение качества, инновации. Сдерживается монополизацией.</div></div>
+            <div class="discussion-item"><div class="discussion-question">5. Проявления конкуренции в автотранспортных услугах?</div><div class="discussion-answer">Тендеры, дифференциация услуг, лояльность клиентов, репутация, скорость реакции.</div></div>
+            <div class="discussion-item"><div class="discussion-question">6. Задачи ФАС России?</div><div class="discussion-answer">Контроль за соблюдением антимонопольного законодательства, пресечение монополистической деятельности, контроль закупок.</div></div>
+        </div>
+    </div>
+
+    <!-- ГЛОССАРИЙ (СЛОВАРЬ) -->
+    <div class="page-card" id="glossary">
+        <div class="nav-links"><a href="#competition-theme">← конкуренция</a><a href="#home">главная</a></div>
+        <h2>📖 Расшифровка сокращений (Словарь)</h2>
+        <div class="glossary-grid">
+            <div class="glossary-item"><span class="glossary-term">ООО</span> — Общество с ограниченной ответственностью, форма юрлица, при которой участники не отвечают по долгам компании личным имуществом.</div>
+            <div class="glossary-item"><span class="glossary-term">ИП</span> — Индивидуальный предприниматель, физическое лицо, зарегистрированное для ведения бизнеса без образования юрлица.</div>
+            <div class="glossary-item"><span class="glossary-term">АО</span> — Акционерное общество, уставный капитал разделён на акции.</div>
+            <div class="glossary-item"><span class="glossary-term">ОПФ</span> — Организационно-правовая форма предприятия.</div>
+            <div class="glossary-item"><span class="glossary-term">ЛП</span> — Общая сумма лизинговых платежей за весь срок договора.</div>
+            <div class="glossary-item"><span class="glossary-term">АО (амортизация)</span> — Амортизационные отчисления, причитающиеся лизингодателю.</div>
+            <div class="glossary-item"><span class="glossary-term">ПК</span> — Плата за используемые кредитные ресурсы лизингодателя.</div>
+            <div class="glossary-item"><span class="glossary-term">КВ</span> — Комиссионное вознаграждение лизингодателю.</div>
+            <div class="glossary-item"><span class="glossary-term">ДУ</span> — Плата за дополнительные услуги (консалтинг, обучение).</div>
+            <div class="glossary-item"><span class="glossary-term">НДС</span> — Налог на добавленную стоимость (20%).</div>
+            <div class="glossary-item"><span class="glossary-term">NPV</span> — Чистая приведённая стоимость (Net Present Value), показатель эффективности инвестиций.</div>
+            <div class="glossary-item"><span class="glossary-term">PI</span> — Индекс рентабельности инвестиций (Profitability Index).</div>
+            <div class="glossary-item"><span class="glossary-term">IRR</span> — Внутренняя норма доходности (Internal Rate of Return).</div>
+            <div class="glossary-item"><span class="glossary-term">УК</span> — Уставный капитал, минимальная сумма имущества, гарантирующая интересы кредиторов.</div>
+            <div class="glossary-item"><span class="glossary-term">ОКВЭД</span> — Общероссийский классификатор видов экономической деятельности (49.41 — грузоперевозки, 45.20 — ремонт).</div>
+            <div class="glossary-item"><span class="glossary-term">ФАС</span> — Федеральная антимонопольная служба.</div>
+            <div class="glossary-item"><span class="glossary-term">НДФЛ</span> — Налог на доходы физических лиц.</div>
+            <div class="glossary-item"><span class="glossary-term">ЕСН</span> — Единый социальный налог (страховые взносы).</div>
+        </div>
+    </div>
+
+    <!-- Нижняя панель -->
+    <div style="background:white; border-radius: 60px; padding: 20px 32px; display: flex; justify-content: space-between; flex-wrap: wrap;">
+        <span>📋 <strong>Разделы:</strong> <a href="#about">Услуги</a> | <a href="#opf-table">ОПФ</a> | <a href="#docs-full">Документы</a> | <a href="#leasing-theme">Лизинг</a> | <a href="#crediting">Кредитование</a> | <a href="#risk-theme">Риски</a> | <a href="#competition-theme">Конкуренция</a> | <a href="#glossary">Словарь</a></span>
+        <a href="#sections-list">🔁 Список разделов</a>
+        <a href="#" class="exit-link">✕ выход</a>
+    </div>
+    <div style="text-align:center; font-size:0.8rem; padding: 16px;">© 2026 АВТОДрайв · разработчики: <strong>Афанасьева Д.Д.</strong>, <strong>Живова И.
